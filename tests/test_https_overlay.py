@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 import aiohttp
+import pytest
 
 component = Path(__file__).resolve().parents[1] / "custom_components/speaker_id"
 spec = importlib.util.spec_from_file_location("speaker_https_client", component / "client.py")
@@ -33,6 +34,7 @@ class FixtureSession:
         return {"fixture": True}
 
 
+@pytest.mark.usefixtures("socket_enabled")
 class HTTPS(unittest.IsolatedAsyncioTestCase):
     async def test_old_constructor_and_wyoming_settings_unchanged(self):
         session = FixtureSession()
