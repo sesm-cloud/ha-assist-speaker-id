@@ -10,6 +10,7 @@ from wyoming.asr import Transcribe, Transcript
 from wyoming.audio import AudioChunk, AudioStart, AudioStop
 from wyoming.client import AsyncTcpClient
 from wyoming.info import Describe, Info
+from yarl import URL
 
 SAMPLE_RATE = 16000
 SAMPLE_WIDTH = 2
@@ -29,12 +30,15 @@ class SpeakerIdClient:
         port: int,
         api_port: int,
         token: str | None = None,
+        *,
+        api_https: bool = False,
     ) -> None:
         self.session = session
         self.host = host
         self.port = port
         self.api_port = api_port
         self.token = token or None
+        self.api_https = api_https
 
     # --- Wyoming ---
 
@@ -85,10 +89,25 @@ class SpeakerIdClient:
     async def api(self, method: str, path: str, json: Any = None, raw: bool = False) -> Any:
         headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
         url = f"http://{self.host}:{self.api_port}/api/{path}"
+        request_options = {}
         try:
+            if self.api_https:
+                try:
+                    base = URL.build(scheme="https", host=self.host, port=self.api_port)
+                except ValueError as err:
+                    raise SpeakerIdError("invalid HTTPS management host or port") from err
+                url = base.join(URL(f"/api/{path}"))
+                request_options = {"ssl": True, "allow_redirects": False}
             async with self.session.request(
-                method, url, json=json, headers=headers, timeout=aiohttp.ClientTimeout(TIMEOUT)
+                method,
+                url,
+                json=json,
+                headers=headers,
+                timeout=aiohttp.ClientTimeout(TIMEOUT),
+                **request_options,
             ) as resp:
+                if self.api_https and 300 <= resp.status < 400:
+                    raise SpeakerIdError(f"{method} {path}: HTTP {resp.status} redirect refused")
                 if resp.status == 404 and path.startswith("last"):
                     raise LookupError("no utterance in the last 10 minutes")
                 if resp.status >= 400:

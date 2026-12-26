@@ -1,3 +1,5 @@
+> **Fork note:** This is a fork of [witold-gren/home-assistant-assist-speaker-id](https://github.com/witold-gren/home-assistant-assist-speaker-id) v0.4.0 that adds an optional **HTTPS** setting for the management API (`api_https`). When enabled, requests use HTTPS with normal certificate and hostname verification, redirects are refused and there is no HTTP fallback. Existing entries keep using HTTP. All credit for the integration belongs to the upstream author; the license is unchanged (Apache-2.0).
+
 # Assist Speaker ID for Home Assistant: who is talking to Assist
 
 **English** · [Polski](README.pl.md)

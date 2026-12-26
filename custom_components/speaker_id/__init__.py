@@ -26,6 +26,7 @@ import voluptuous as vol
 from .announcement import async_announce, async_setup_announcements
 from .client import SpeakerIdClient, SpeakerIdError
 from .const import (
+    CONF_API_HTTPS,
     CONF_API_PORT,
     CONF_API_TOKEN,
     CONF_PEOPLE,
@@ -91,6 +92,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: SpeakerIdConfigEntry) ->
         entry.data[CONF_PORT],
         entry.data[CONF_API_PORT],
         entry.data.get(CONF_API_TOKEN),
+        api_https=entry.data.get(CONF_API_HTTPS, False),
     )
     try:
         info = await client.describe()

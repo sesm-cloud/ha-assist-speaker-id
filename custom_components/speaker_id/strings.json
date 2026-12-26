@@ -7,6 +7,7 @@
         "data": {
           "host": "Host",
           "port": "Wyoming port",
+          "api_https": "Use HTTPS for the management API",
           "api_port": "HTTP API port",
           "api_token": "API token (optional)"
         }
@@ -21,6 +22,7 @@
         "data": {
           "host": "Host",
           "port": "Wyoming port",
+          "api_https": "Use HTTPS for the management API",
           "api_port": "HTTP API port",
           "api_token": "API token (optional)"
         }

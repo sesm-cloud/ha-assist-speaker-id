@@ -3,6 +3,7 @@
 DOMAIN = "speaker_id"
 
 CONF_API_PORT = "api_port"
+CONF_API_HTTPS = "api_https"
 CONF_API_TOKEN = "api_token"
 CONF_AGENT = "agent_id"
 CONF_PEOPLE = "people"  # speaker id -> person entity id

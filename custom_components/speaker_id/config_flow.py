@@ -16,6 +16,7 @@ from . import SpeakerIdConfigEntry
 from .client import SpeakerIdClient, SpeakerIdError
 from .const import (
     CONF_AGENT,
+    CONF_API_HTTPS,
     CONF_API_PORT,
     CONF_API_TOKEN,
     CONF_PEOPLE,
@@ -37,6 +38,7 @@ SERVICE_SCHEMA = vol.Schema(
         vol.Required(CONF_PORT, default=DEFAULT_PORT): int,
         vol.Required(CONF_API_PORT, default=DEFAULT_API_PORT): int,
         vol.Optional(CONF_API_TOKEN): str,
+        vol.Optional(CONF_API_HTTPS, default=False): bool,
     }
 )
 
@@ -55,6 +57,7 @@ class SpeakerIdConfigFlow(ConfigFlow, domain=DOMAIN):
             data[CONF_PORT],
             data[CONF_API_PORT],
             data.get(CONF_API_TOKEN),
+            api_https=data.get(CONF_API_HTTPS, False),
         )
         try:
             info = await client.describe()

@@ -7,6 +7,7 @@
         "data": {
           "host": "Host",
           "port": "Port Wyoming",
+          "api_https": "Użyj HTTPS dla API zarządzania",
           "api_port": "Port API HTTP",
           "api_token": "Token API (opcjonalnie)"
         }
@@ -21,6 +22,7 @@
         "data": {
           "host": "Host",
           "port": "Port Wyoming",
+          "api_https": "Użyj HTTPS dla API zarządzania",
           "api_port": "Port API HTTP",
           "api_token": "Token API (opcjonalnie)"
         }
